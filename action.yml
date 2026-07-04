@@ -1,0 +1,16 @@
+name: skill-lint
+description: Lint AI agent skills for secrets, PII, connector contracts, missing HITL, and status inflation
+inputs:
+  paths:
+    description: Space-separated skill files or directories
+    required: true
+    default: .claude/skills/
+  fail-on:
+    description: Severity threshold (error or warning)
+    required: false
+    default: error
+runs:
+  using: composite
+  steps:
+    - run: python3 ${{ github.action_path }}/skill_lint.py ${{ inputs.paths }} --fail-on ${{ inputs.fail-on }}
+      shell: bash

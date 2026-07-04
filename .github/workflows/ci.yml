@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: python3 -m unittest discover tests -v
+      - name: Dogfood (clean fixture must pass, leaky fixture must fail)
+        run: |
+          python3 skill_lint.py tests/fixtures/clean-skill --fail-on warning
+          if python3 skill_lint.py tests/fixtures/leaky-skill; then
+            echo "leaky fixture should have failed" && exit 1
+          fi
+      - name: CLI entry point installs and runs
+        run: |
+          pip install .
+          skill-lint tests/fixtures/clean-skill --json
