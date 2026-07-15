@@ -62,9 +62,6 @@ Or skip the action and run the file directly: `python3 skill_lint.py .claude/ski
 
 The deterministic layer you are holding catches the mechanical failures. The production auditor adds an LLM judgment pass that routes domain flags to named human reviewers: credit-adjacent language to compliance, financial calculations to the AI team, system-of-record writes to the platform owner, NPI to counsel. That pass needs your org chart and your risk appetite; no generic tool should pretend to have them. Build it on top; the report format here gives you the seam.
 
-## Why the status-language check exists
-
-Status inflation is how an AI program loses credibility with risk and audit. A skill that claims "battle-tested in production" with no referenced tests, evals, or telemetry is not lying yet, but it is upstream of the lie. Lint for it the way you lint for secrets.
 
 ## License
 
